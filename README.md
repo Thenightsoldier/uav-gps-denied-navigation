@@ -36,8 +36,33 @@ On **24 December 2026**, three Gazebo flights repeated the hardware command sequ
 | Component | Indoor flight | Gazebo flights |
 | --- | --- | --- |
 | Flight controller | Cube Orange+ running PX4 | PX4 software-in-the-loop |
-| External pose | OptiTrack motion capture via VRPN | Gazebo model pose |
+| External pose | OptiTrack motion capture via VRPN | Ideal Gazebo model pose |
 | Route | Open room without pillars | Central area clear of the pillars |
+
+### Quantitative comparison
+
+The 22 December hardware flight and 24 December Gazebo Flight 1
+used the same eight commands and navigation software. All motion
+measurements come from PX4 local estimates.
+
+| Measurement | Hardware | Gazebo Flight 1 |
+| --- | ---: | ---: |
+| Targets published | 8/8 | 8/8 |
+| Peak horizontal speed | 0.312 m/s | 0.306 m/s |
+| Horizontal distance from start, 9.70 s after the final request | 0.141 m | 0.041 m |
+
+Peak horizontal speeds differed by 0.006 m/s. At the matched
+cutoff, both vehicles were airborne and the hardware vehicle
+was 10.0 cm farther from its starting point. The hardware
+distance later reached 16.7 cm at Offboard exit.
+
+**Limitations.** This comparison covers one hardware flight
+and one simulation run. Gazebo Flights 2 and 3 had already
+reached floor level at the cutoff. Position sampling rates
+differed (approximately 5 Hz on hardware and 50 Hz in Gazebo),
+as did pose inputs and camera configurations. These snapshots
+cannot establish sustained position hold or isolate controller
+performance.
 
 The route was clear in all four flights. **Obstacle avoidance still needs a separate hardware test.**
 

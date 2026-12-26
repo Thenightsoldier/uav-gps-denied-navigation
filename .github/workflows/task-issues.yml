@@ -1,0 +1,99 @@
+name: Task issues
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/task-issues.yml']
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  track:
+    if: >-
+      github.repository == 'Thenightsoldier/uav-gps-denied-navigation' &&
+      github.actor_id == '162291218' &&
+      (github.event_name == 'push' ||
+       (!github.event.issue.pull_request &&
+        github.event.comment.user.id == 162291218 &&
+        (startsWith(github.event.comment.body, '/task ') ||
+         startsWith(github.event.comment.body, '/reviewed '))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: task-issues-${{ github.event.comment.id || 'setup' }}
+      cancel-in-progress: false
+    steps:
+      - name: Open a task or record a completed review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, os, re
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          base = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/issues"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Content-Type": "application/json", "Accept": "application/vnd.github+json"}
+          inbox = "<!-- task-issues:setup -->"
+
+          def api(path="", method="GET", payload=None):
+              data = json.dumps(payload).encode() if payload else None
+              request = Request(base + path, data=data, headers=headers, method=method)
+              with urlopen(request, timeout=20) as response:
+                  return json.load(response)
+
+          def managed(issue):
+              return "pull_request" not in issue and issue["user"]["login"] == "github-actions[bot]"
+
+          def open_once(marker, title, details):
+              # A rerun of the same event must also respect previously closed tasks.
+              page = 1
+              while True:
+                  issues = api(f"?state=all&per_page=100&page={page}")
+                  for item in issues:
+                      if managed(item) and (item.get("body") or "").startswith(marker):
+                          print("Already tracked", item["html_url"])
+                          return
+                  if len(issues) < 100:
+                      break
+                  page += 1
+              created = api("", "POST", {"title": title, "body": marker + "\n\n" + details})
+              print("Opened", created["html_url"])
+
+          if os.environ["GITHUB_EVENT_NAME"] == "push":
+              open_once(inbox, "Set up and verify task issue automation",
+                        "Test task creation and review-based closure. Keep this thread as the "
+                        "task inbox after closing it.\n\n"
+                        "The owner can comment `/task Title` here with an optional description "
+                        "on the next line. Wait for the new issue before starting work. "
+                        "After checking the result, comment `/reviewed Summary of checks and results` "
+                        "on that issue to close it. Leave incomplete work open.")
+          else:
+              comment = event["comment"]
+              number = event["issue"]["number"]
+              issue = api(f"/{number}")
+              body = issue.get("body") or ""
+              marker = body.split("\n", 1)[0]
+              if not managed(issue) or not (marker == inbox or re.fullmatch(r"<!-- task-issues:[0-9]+ -->", marker)):
+                  raise SystemExit("Only automation issues are eligible.")
+              command, _, text = comment["body"].partition(" ")
+              title, _, description = text.partition("\n")
+              title = title.strip()
+              if command == "/task" and marker == inbox and 1 <= len(title) <= 200:
+                  source = "Requested in [the task inbox](" + comment["html_url"] + ")."
+                  open_once(f"<!-- task-issues:{comment['id']} -->", title,
+                            (description.strip() + "\n\n" + source).strip())
+              elif command == "/reviewed" and title:
+                  if issue["state"] == "open":
+                      # The triggering comment is the public review record.
+                      result = api(f"/{number}", "PATCH", {"state": "closed", "state_reason": "completed"})
+                      if result["state"] != "closed":
+                          raise SystemExit("GitHub did not close the issue.")
+                      print("Closed", result["html_url"])
+              else:
+                  raise SystemExit("Use /task Title in the inbox or /reviewed Summary on a task.")

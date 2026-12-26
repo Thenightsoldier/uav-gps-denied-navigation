@@ -1,20 +1,35 @@
 # UAV GPS-Denied Navigation
 
-This project studies how a UAV can follow natural-language instructions indoors without GPS. A language model converts each instruction into a motion target. The ROS 2 navigation and control software then sends setpoints to PX4.
+On **22 December 2026**, a quadrotor successfully followed **eight text commands** indoors without GPS. It flew a square, climbed before the final turn and completed the last leg at the higher altitude. OptiTrack motion capture supplied position and orientation throughout the flight.
 
-**[Watch the indoor flight · 22 December 2026](videos/hardware/indoor-flight-2026-12-22.mp4)** · [Download MP4](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4) · 3 min 13 s · 22.8 MB
+[![Watch the hardware flight. The quadrotor is airborne in the netted indoor test area.](docs/indoor-flight-2026-12-22.jpg)](videos/hardware/indoor-flight-2026-12-22.mp4)
 
-The recording shows the quadrotor taking off, maneuvering inside the netted test area and landing. Skip to **1:35** for takeoff.
+**[Watch the hardware flight](videos/hardware/indoor-flight-2026-12-22.mp4)** · [Download MP4](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4) · 3 min 13 s · 22.8 MB
 
-## Indoor flight on hardware
+Skip to **1:35** for takeoff, **2:23** for the climb or **3:05** for the landing sequence.
 
-On **22 December 2026**, a quadrotor flew a square with a climb using eight text commands. The pilot established a hover before switching to PX4 Offboard mode. The UAV flew three sides of the square, climbed, then turned left to fly the last leg at the higher altitude.
+## From text commands to flight
+
+The pilot established a hover and switched to PX4 Offboard mode. A language model converted each instruction into a motion target. The ROS 2 controller then sent setpoints to PX4.
+
+Each “move forward” command requested **0.40 m along the current heading**. Three 90° left turns changed the direction of travel. After the third leg, the operator requested a 0.30 m climb before the last turn.
 
 ![Commanded flight plan showing four forward moves, three left turns and a climb before the final turn](docs/square-flight.svg)
 
-The UAV interpreted “move forward” relative to its heading. Each left turn changed the direction of the next leg, so the operator could describe the route without entering room coordinates.
+## Hardware flight results
 
-## Hardware and simulation
+During **82.6 seconds in Offboard mode**, the language node published targets for all eight commands. PX4 recorded four forward moves, three left turns and one climb.
+
+| Measurement | Result |
+| --- | ---: |
+| Median time from command to target publication | 1.13 s |
+| Closest horizontal distance to each forward target, in order | 4.4, 0.7, 3.0 and 0.3 cm |
+| Horizontal distance to the final target at Offboard exit | 7.9 cm |
+| Horizontal distance to the starting point at Offboard exit | 16.7 cm |
+
+The distances come from PX4 local position estimates. Each command used the UAV’s current pose, so the final target was 15.8 cm from the starting point. The UAV was still airborne when Offboard mode ended.
+
+## Comparison with Gazebo
 
 On **24 December 2026**, three Gazebo flights repeated the hardware command sequence with the same navigation software. The two setups differed in how they supplied position and orientation to PX4.
 
@@ -24,7 +39,7 @@ On **24 December 2026**, three Gazebo flights repeated the hardware command sequ
 | External pose | OptiTrack motion capture via VRPN | Gazebo model pose |
 | Route | Open room without pillars | Central area clear of the pillars |
 
-The hardware flight demonstrated language-guided motion with external tracking. Neither setup required a detour on this route. **Hardware obstacle avoidance remains a separate validation step.**
+The route was clear in all four flights. **Obstacle avoidance still needs a separate hardware test.**
 
 ## Earlier Gazebo recordings
 

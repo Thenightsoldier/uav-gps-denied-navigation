@@ -1,41 +1,36 @@
 # UAV GPS-Denied Navigation
 
-A research project exploring UAV navigation and control when GNSS is unavailable.
+This project studies how a UAV can follow natural-language instructions indoors without GPS. A language model converts each instruction into a motion target. The ROS 2 navigation and control software then sends setpoints to PX4.
 
-This repository currently shares selected **Gazebo simulation recordings**. It is an evidence and project showcase repository; runnable source code and exact reproduction instructions are not included yet.
+## Indoor flight on hardware
 
-## Simulation recordings
+On **22 December 2026**, a quadrotor flew a square with a climb using eight text commands. The pilot established a hover before switching to PX4 Offboard mode. The UAV flew three sides of the square, climbed, then turned left to fly the last leg at the higher altitude.
 
-| Recording | Description |
-| --- | --- |
-| [Successful flight](videos/successful-flight.mp4) | Gazebo flight test |
-| [Velocity test](videos/velocity-test.mp4) | Gazebo velocity test |
+![Commanded flight plan showing four forward moves, three left turns and a climb before the final turn](docs/square-flight.svg)
 
-## Project status
+The UAV interpreted “move forward” relative to its heading. Each left turn changed the direction of the next leg, so the operator could describe the route without entering room coordinates.
 
-The repository currently contains the two videos above. The implementation, simulation configuration, software versions, and step-by-step reproduction procedure have not been published here. The clips should therefore be treated as visual project evidence, not as a reproducible software release.
+## Hardware and simulation
 
-## Planned documentation
+On **24 December 2026**, three Gazebo flights repeated the hardware command sequence with the same navigation software. The two setups differed in how they supplied position and orientation to PX4.
 
-As the project materials are prepared for release, this README can be expanded with:
+| Component | Indoor flight | Gazebo flights |
+| --- | --- | --- |
+| Flight controller | Cube Orange+ running PX4 | PX4 software-in-the-loop |
+| External pose | OptiTrack motion capture via VRPN | Gazebo model pose |
+| Route | Open room without pillars | Central area clear of the pillars |
 
-- System overview and research objectives
-- Software and hardware requirements
-- Setup and launch instructions
-- Test scenarios, results, and limitations
-- Citation details for related publications
+The hardware flight demonstrated language-guided motion with external tracking. Neither setup required a detour on this route. **Hardware obstacle avoidance remains a separate validation step.**
 
-## Repository layout
+## Earlier Gazebo recordings
 
-```text
-.
-├── videos/
-│   ├── successful-flight.mp4
-│   └── velocity-test.mp4
-└── README.md
-```
+| Recording | File size |
+| --- | ---: |
+| [Gazebo flight test](videos/successful-flight.mp4) | 106 MB |
+| [Velocity test](videos/velocity-test.mp4) | 96 MB |
+
+The videos use Git LFS. This repository shares project milestones and demonstrations. The flight software, raw logs and launch instructions remain unpublished.
 
 ## Research contact
 
-**Yahya Yousfi** — robotics and UAV systems research  
-For collaboration or questions, contact me through my [GitHub profile](https://github.com/Thenightsoldier).
+**[Yahya Yousfi](https://github.com/Thenightsoldier)** · Robotics and UAV systems research

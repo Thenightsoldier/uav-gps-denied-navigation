@@ -2,11 +2,22 @@
 
 ## Indoor obstacle detection and avoidance
 
-On **27 December 2026**, the quadrotor flew past a vertical pole, moved sideways, turned and flew back toward the starting area. The recording starts with the aircraft already airborne.
+On **27 December 2026**, the quadrotor performed an
+indoor obstacle-avoidance manoeuvre without GPS.
+The operator specified motion goals, while the onboard
+planner selected detours using observations from a
+forward-facing depth camera. OptiTrack supplied the
+vehicle pose.
 
-[![The quadrotor beside the pole during the indoor obstacle test](docs/obstacle-flight-2026-12-27.jpg)](videos/hardware/obstacle-flight-2026-12-27.mp4)
+The recording shows **Flight 7**. The quadrotor
+approaches a vertical pole, pauses, resumes its
+outbound flight, moves sideways, turns left and
+returns past the obstacle toward the starting area.
+The recording begins with the aircraft already airborne.
 
-**[Watch the obstacle flight](videos/hardware/obstacle-flight-2026-12-27.mp4)** · [Download MP4](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27.mp4) · 2 min 36 s · 12.9 MB
+[![The quadrotor beside the pole during the indoor obstacle test](docs/obstacle-flight-2026-12-27.jpg)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27.mp4)
+
+**[Download obstacle flight (MP4)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27.mp4)** · [View file on GitHub](videos/hardware/obstacle-flight-2026-12-27.mp4) · 2 min 36 s · 12.9 MB
 
 | Video time | What to watch for |
 | --- | --- |
@@ -16,15 +27,44 @@ On **27 December 2026**, the quadrotor flew past a vertical pole, moved sideways
 | 2:09 | It flies back past the pole toward the starting area. |
 | 2:27 | The aircraft descends to land. |
 
-The video shows the flight from a single camera angle. It does not measure the distance between the quadrotor and the pole.
+### Obstacle flight results
+
+The Flight 7 hardware logs show that the quadrotor
+entered both target regions, defined by a horizontal
+distance of 0.15 m or less from each published target.
+
+| Measurement | Outbound | Return |
+| --- | ---: | ---: |
+| Time to first target entry | 29.11 s | 8.37 s |
+| Distinct detour routes | 1 | 2 |
+| MPC-to-PID handovers | 2 | 2 |
+| Minimum detector range | 0.772 m | 1.004 m |
+| Minimum CBF margin | −0.0786 m | +0.0941 m |
+
+**Safety limitations.** The outbound control barrier
+function (CBF) margin became negative for 24 consecutive
+reports, reaching −0.0786 m. The PX4 position estimate
+later exceeded the measured room limit by 0.030 m in
+a separate event.
+
+The CBF margin and detector range are separate
+quantities. Neither measures physical clearance
+directly. The obstacle position was not independently
+measured, so the actual minimum physical clearance
+remains unknown. Neither event establishes contact.
+
+This experiment demonstrates onboard obstacle detection,
+autonomous route planning and target-region entry.
+Continuous satisfaction of the safety margin was
+not achieved.
 
 ## Indoor square flight
 
 On **22 December 2026**, a quadrotor successfully followed **eight text commands** indoors without GPS. It flew a square, climbed before the final turn and completed the last leg at the higher altitude. OptiTrack motion capture supplied position and orientation throughout the flight.
 
-[![Watch the square flight. The quadrotor is airborne in the netted indoor test area.](docs/indoor-flight-2026-12-22.jpg)](videos/hardware/indoor-flight-2026-12-22.mp4)
+[![Download square flight (MP4). The quadrotor is airborne in the netted indoor test area.](docs/indoor-flight-2026-12-22.jpg)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4)
 
-**[Watch the square flight](videos/hardware/indoor-flight-2026-12-22.mp4)** · [Download MP4](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4) · 3 min 13 s · 22.8 MB
+**[Download square flight (MP4)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4)** · [View file on GitHub](videos/hardware/indoor-flight-2026-12-22.mp4) · 3 min 13 s · 22.8 MB
 
 Skip to **1:35** for takeoff, **2:23** for the climb or **3:05** for the landing sequence.
 

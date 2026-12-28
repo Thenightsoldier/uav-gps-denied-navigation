@@ -1,5 +1,14 @@
 # UAV GPS-Denied Navigation
 
+## Captioned hardware flights
+
+Both flights took place indoors without GPS. The captions show the operator’s commands as the quadrotor executes them. Select a flight to download the captioned MP4.
+
+| Flight | What to watch for | Duration | Size |
+| --- | --- | ---: | ---: |
+| [Square flight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22-captioned.mp4) · 22 Dec 2026 | Eight commands trace a square, with a climb before the final turn. | 1:40 | 22.2 MB |
+| [Obstacle avoidance](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27-captioned.mp4) · 27 Dec 2026 | Four goals guide the flight. The onboard planner chooses how to pass the pole. | 0:47 | 20.7 MB |
+
 ## Indoor obstacle detection and avoidance
 
 On **27 December 2026**, the quadrotor performed an
@@ -9,23 +18,26 @@ planner selected detours using observations from a
 forward-facing depth camera. OptiTrack supplied the
 vehicle pose.
 
-The recording shows **Flight 7**. The quadrotor
+The 47-second highlight shows **Flight 7**. The quadrotor
 approaches a vertical pole, pauses, resumes its
 outbound flight, moves sideways, turns left and
 returns past the obstacle toward the starting area.
-The recording begins with the aircraft already airborne.
+The clip starts in midair and cuts out most of a 20-second hold.
 
-[![The quadrotor beside the pole during the indoor obstacle test](docs/obstacle-flight-2026-12-27.jpg)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27.mp4)
+[![Download the captioned obstacle flight. The quadrotor flies beside the pole.](docs/obstacle-flight-2026-12-27.jpg)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27-captioned.mp4)
 
-**[Download obstacle flight (MP4)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27.mp4)** · [View file on GitHub](videos/hardware/obstacle-flight-2026-12-27.mp4) · 2 min 36 s · 12.9 MB
+**[Download captioned highlight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27-captioned.mp4)** · [View on GitHub](videos/hardware/obstacle-flight-2026-12-27-captioned.mp4) · 0:47
 
-| Video time | What to watch for |
-| --- | --- |
-| 0:00 | The quadrotor approaches the pole, then hovers. |
-| 0:29 | It resumes the outbound flight. |
-| 1:27 | The quadrotor moves sideways and turns. |
-| 2:09 | It flies back past the pole toward the starting area. |
-| 2:27 | The aircraft descends to land. |
+[Original obstacle flight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27.mp4) · 2:36 · 12.9 MB
+
+| Highlight | Original | What to watch for |
+| --- | --- | --- |
+| 0:01 | 0:03 | The quadrotor approaches the pole and pauses. |
+| 0:09 | 0:29 | It resumes the first command after the hold. |
+| 0:17 | 1:27 | The operator requests a 0.40 m move to the right. |
+| 0:22 | 1:32 | The operator requests a 135° left turn. |
+| 0:31 | 2:09 | It returns past the pole toward the starting area. |
+| 0:43 | 2:27 | It descends to land. |
 
 ### Obstacle flight results
 
@@ -62,11 +74,13 @@ not achieved.
 
 On **22 December 2026**, a quadrotor successfully followed **eight text commands** indoors without GPS. It flew a square, climbed before the final turn and completed the last leg at the higher altitude. OptiTrack motion capture supplied position and orientation throughout the flight.
 
-[![Download square flight (MP4). The quadrotor is airborne in the netted indoor test area.](docs/indoor-flight-2026-12-22.jpg)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4)
+[![Download the captioned square flight. The quadrotor hovers inside the netted test area.](docs/indoor-flight-2026-12-22.jpg)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22-captioned.mp4)
 
-**[Download square flight (MP4)](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4)** · [View file on GitHub](videos/hardware/indoor-flight-2026-12-22.mp4) · 3 min 13 s · 22.8 MB
+**[Download captioned square flight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22-captioned.mp4)** · [View on GitHub](videos/hardware/indoor-flight-2026-12-22-captioned.mp4) · 1:40
 
-Skip to **1:35** for takeoff, **2:23** for the climb or **3:05** for the landing sequence.
+[Original square flight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4) · 3:13 · 22.8 MB
+
+In the captioned cut, the first command appears at **0:12**, the climb at **0:52** and the final forward move at **1:09**. The clip includes takeoff and landing.
 
 ### From text commands to flight
 

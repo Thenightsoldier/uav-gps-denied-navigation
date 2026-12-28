@@ -1,14 +1,34 @@
 # UAV GPS-Denied Navigation
 
+## Indoor obstacle detection and avoidance
+
+On **27 December 2026**, the quadrotor flew past a vertical pole, moved sideways, turned and flew back toward the starting area. The recording starts with the aircraft already airborne.
+
+[![The quadrotor beside the pole during the indoor obstacle test](docs/obstacle-flight-2026-12-27.jpg)](videos/hardware/obstacle-flight-2026-12-27.mp4)
+
+**[Watch the obstacle flight](videos/hardware/obstacle-flight-2026-12-27.mp4)** · [Download MP4](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27.mp4) · 2 min 36 s · 12.9 MB
+
+| Video time | What to watch for |
+| --- | --- |
+| 0:00 | The quadrotor approaches the pole, then hovers. |
+| 0:29 | It resumes the outbound flight. |
+| 1:27 | The quadrotor moves sideways and turns. |
+| 2:09 | It flies back past the pole toward the starting area. |
+| 2:27 | The aircraft descends to land. |
+
+The video shows the flight from a single camera angle. It does not measure the distance between the quadrotor and the pole.
+
+## Indoor square flight
+
 On **22 December 2026**, a quadrotor successfully followed **eight text commands** indoors without GPS. It flew a square, climbed before the final turn and completed the last leg at the higher altitude. OptiTrack motion capture supplied position and orientation throughout the flight.
 
-[![Watch the hardware flight. The quadrotor is airborne in the netted indoor test area.](docs/indoor-flight-2026-12-22.jpg)](videos/hardware/indoor-flight-2026-12-22.mp4)
+[![Watch the square flight. The quadrotor is airborne in the netted indoor test area.](docs/indoor-flight-2026-12-22.jpg)](videos/hardware/indoor-flight-2026-12-22.mp4)
 
-**[Watch the hardware flight](videos/hardware/indoor-flight-2026-12-22.mp4)** · [Download MP4](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4) · 3 min 13 s · 22.8 MB
+**[Watch the square flight](videos/hardware/indoor-flight-2026-12-22.mp4)** · [Download MP4](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22.mp4) · 3 min 13 s · 22.8 MB
 
 Skip to **1:35** for takeoff, **2:23** for the climb or **3:05** for the landing sequence.
 
-## From text commands to flight
+### From text commands to flight
 
 The pilot established a hover and switched to PX4 Offboard mode. A language model converted each instruction into a motion target. The ROS 2 controller then sent setpoints to PX4.
 
@@ -16,7 +36,7 @@ Each “move forward” command requested **0.40 m along the current heading**. 
 
 ![Commanded flight plan showing four forward moves, three left turns and a climb before the final turn](docs/square-flight.svg)
 
-## Hardware flight results
+### Square flight results
 
 During **82.6 seconds in Offboard mode**, the language node published targets for all eight commands. PX4 recorded four forward moves, three left turns and one climb.
 
@@ -29,7 +49,7 @@ During **82.6 seconds in Offboard mode**, the language node published targets fo
 
 The distances come from PX4 local position estimates. Each command used the UAV’s current pose, so the final target was 15.8 cm from the starting point. The UAV was still airborne when Offboard mode ended.
 
-## Comparison with Gazebo
+### Comparison with Gazebo
 
 On **24 December 2026**, three Gazebo flights repeated the hardware command sequence with the same navigation software. The two setups differed in how they supplied position and orientation to PX4.
 
@@ -39,7 +59,7 @@ On **24 December 2026**, three Gazebo flights repeated the hardware command sequ
 | External pose | OptiTrack motion capture via VRPN | Ideal Gazebo model pose |
 | Route | Open room without pillars | Central area clear of the pillars |
 
-### Quantitative comparison
+#### Quantitative comparison
 
 The 22 December hardware flight and 24 December Gazebo Flight 1
 used the same eight commands and navigation software. All motion
@@ -64,7 +84,7 @@ as did pose inputs and camera configurations. These snapshots
 cannot establish sustained position hold or isolate controller
 performance.
 
-The route was clear in all four flights. **Obstacle avoidance still needs a separate hardware test.**
+All four square flights used a clear route. The obstacle test shown above was a separate experiment.
 
 ## Earlier Gazebo recordings
 

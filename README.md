@@ -9,6 +9,42 @@ Both flights took place indoors without GPS. The captions show the operator’s 
 | [Square flight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22-captioned.mp4) · 22 Dec 2026 | Eight commands trace a square, with a climb before the final turn. | 1:40 | 22.2 MB |
 | [Obstacle avoidance](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27-captioned.mp4) · 27 Dec 2026 | Four goals guide the flight. The onboard planner chooses how to pass the pole. | 0:47 | 20.7 MB |
 
+## Hardware system architecture
+
+The hardware implementation separates language-model inference,
+onboard navigation and low-level flight control.
+
+| Component | Execution responsibility |
+| --- | --- |
+| External PC | Runs Phi-3 inference to interpret natural-language motion commands. |
+| Onboard NVIDIA Jetson | Hosts the ROS 2 LLM node, which interfaces with the PC-hosted model and publishes motion targets for the navigation stack. |
+| PX4 flight controller | Estimates the vehicle state and executes flight-control setpoints received through PX4 Offboard mode. |
+| OptiTrack motion capture | Supplies external position and orientation measurements for GPS-denied state estimation. |
+
+The Jetson receives OptiTrack measurements, transforms them into
+the required coordinate frame and forwards them to PX4 for
+external-vision fusion. The navigation software uses the
+resulting PX4 state estimate.
+
+### From language commands to flight control
+
+Phi-3 interprets the operator's instructions at the motion-goal
+level. The ROS 2 navigation and control software generates
+setpoints for PX4, which handles low-level flight control and
+vehicle stabilization.
+
+### Onboard obstacle avoidance
+
+During the **27 December 2026 obstacle-avoidance experiment**,
+the onboard navigation stack used observations from a
+forward-facing depth camera to detect obstacles and plan
+detours. The operator specified the motion goals, while the
+onboard planner selected the routes around the obstacle.
+
+The **22 December 2026 square flight** demonstrated
+language-guided navigation along a clear route. Obstacle
+avoidance was evaluated separately on 27 December.
+
 ## Indoor obstacle detection and avoidance
 
 On **27 December 2026**, the quadrotor performed an

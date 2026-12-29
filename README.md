@@ -2,13 +2,14 @@
 
 ## Captioned hardware flights
 
-All three flights took place indoors without GPS. Select a flight to download its captioned MP4.
+These four videos show three indoor flights without GPS. The two videos from 29 December show the same flight. Select a video to download the captioned MP4.
 
-| Flight | What to watch for | Duration | Size |
+| Video | What to watch for | Duration | Size |
 | --- | --- | ---: | ---: |
 | [Square flight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22-captioned.mp4) · 22 Dec 2026 | Eight commands trace a square, with a climb before the final turn. | 1:40 | 22.2 MB |
 | [Obstacle avoidance](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27-captioned.mp4) · 27 Dec 2026 | Four goals guide the flight. The onboard planner chooses how to pass the pole. | 0:47 | 20.7 MB |
-| [Waypoint and return](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/waypoint-return-2026-12-29-captioned.mp4) · 29 Dec 2026 | Watch the terminal alongside the flight as the quadrotor flies to a waypoint, turns 180° and returns toward its starting position after the `home` command. | 2:20 | 41.9 MB |
+| [Large obstacle highlight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/large-obstacle-2026-12-29-highlight.mp4) · 29 Dec 2026 | The quadrotor flies past two stacked boxes, hovers, turns 180° and returns toward the takeoff area. The highlight skips most of the hover. | 0:59 | 32.8 MB |
+| [Waypoint and return with commands](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/waypoint-return-2026-12-29-captioned.mp4) · 29 Dec 2026 | The full flight pairs the camera view with the terminal. Watch the `goto` and `home` commands alongside the drone’s response. | 2:20 | 41.9 MB |
 
 ## Hardware system architecture
 

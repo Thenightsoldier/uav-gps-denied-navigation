@@ -2,12 +2,13 @@
 
 ## Captioned hardware flights
 
-Both flights took place indoors without GPS. The captions show the operator’s commands as the quadrotor executes them. Select a flight to download the captioned MP4.
+All three flights took place indoors without GPS. Select a flight to download its captioned MP4.
 
 | Flight | What to watch for | Duration | Size |
 | --- | --- | ---: | ---: |
 | [Square flight](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/indoor-flight-2026-12-22-captioned.mp4) · 22 Dec 2026 | Eight commands trace a square, with a climb before the final turn. | 1:40 | 22.2 MB |
 | [Obstacle avoidance](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/obstacle-flight-2026-12-27-captioned.mp4) · 27 Dec 2026 | Four goals guide the flight. The onboard planner chooses how to pass the pole. | 0:47 | 20.7 MB |
+| [Waypoint and return](https://github.com/Thenightsoldier/uav-gps-denied-navigation/raw/refs/heads/main/videos/hardware/waypoint-return-2026-12-29-captioned.mp4) · 29 Dec 2026 | Watch the terminal alongside the flight as the quadrotor flies to a waypoint, turns 180° and returns toward its starting position after the `home` command. | 2:20 | 41.9 MB |
 
 ## Hardware system architecture
 
